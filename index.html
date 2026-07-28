@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Rushings Help</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial, sans-serif;
+    line-height:1.6;
+}
+
+header{
+    padding:40px;
+    background:#000;
+    border-bottom:1px solid #333;
+}
+
+section{
+    padding:30px;
+    max-width:900px;
+}
+
+h1,h2{
+    color:#4f92ff;
+}
+
+code,pre{
+    background:#222;
+    padding:10px;
+    border-radius:5px;
+    display:block;
+    overflow:auto;
+}
+
+.card{
+    background:#181818;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    border:1px solid #333;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>Rushings Help</h1>
+
+<p>
+Learn how to create 3D worlds using the Rushings engine.
+</p>
+
+</header>
+
+
+
+<section>
+
+
+<h2>Getting Started</h2>
+
+<p>
+Rushings uses a simple code system. You create objects called entities,
+then change their properties.
+</p>
+
+
+<pre>
+box = new.Box()
+
+box.Position = (0,0,0)
+box.Size = (5,5,5)
+box.Color = "#ff0000"
+</pre>
+
+
+<p>
+This creates a red cube at the center of the world.
+</p>
+
+
+
+<h2>Entity System</h2>
+
+
+<div class="card">
+
+<h2>Box</h2>
+
+<p>
+Creates a 3D cube object.
+</p>
+
+
+<h3>Properties:</h3>
+
+<ul>
+
+<li>
+Position - Where the object is located.
+<br>
+Example:
+<code>
+box.Position = (0,5,0)
+</code>
+</li>
+
+
+<li>
+Size - Changes the dimensions.
+<br>
+Example:
+<code>
+box.Size = (10,1,10)
+</code>
+</li>
+
+
+<li>
+Rotation - Rotates the object.
+<br>
+Example:
+<code>
+box.Rotation = (0,45,0)
+</code>
+</li>
+
+
+<li>
+Color - Changes the material color.
+<br>
+Example:
+<code>
+box.Color = "#00ff00"
+</code>
+</li>
+
+
+<li>
+Transparency - Makes it invisible.
+<br>
+Example:
+<code>
+box.Transparency = 0.5
+</code>
+</li>
+
+
+</ul>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>Sky</h2>
+
+<p>
+Changes the background color of the world.
+</p>
+
+<h3>Properties:</h3>
+
+<code>
+sky.Color = "#4f92ff"
+</code>
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h2>Light</h2>
+
+<p>
+Creates a point light, like a lamp.
+</p>
+
+<h3>Properties:</h3>
+
+<ul>
+
+<li>
+Position
+</li>
+
+<li>
+Color
+</li>
+
+<li>
+Intensity
+</li>
+
+</ul>
+
+
+Example:
+
+<pre>
+light = new.Light()
+
+light.Position = (0,5,0)
+light.Intensity = 3
+</pre>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h2>Sun</h2>
+
+<p>
+Creates directional lighting, like the real sun.
+</p>
+
+
+<h3>Properties:</h3>
+
+<ul>
+
+<li>
+Color
+</li>
+
+<li>
+Intensity
+</li>
+
+<li>
+Direction
+</li>
+
+</ul>
+
+
+Example:
+
+<pre>
+sun = new.Sun()
+
+sun.Direction = (1,-1,0)
+sun.Intensity = 2
+</pre>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h2>Camera</h2>
+
+<p>
+Controls the player's view.
+</p>
+
+
+<h3>Properties:</h3>
+
+<ul>
+
+<li>
+Position
+</li>
+
+<li>
+FOV (Field of View)
+</li>
+
+</ul>
+
+
+Example:
+
+<pre>
+camera = new.Camera()
+
+camera.Position = (0,5,10)
+camera.FOV = 70
+</pre>
+
+
+</div>
+
+
+
+
+
+<h2>3D Math Basics</h2>
+
+
+
+<div class="card">
+
+<h2>Vectors</h2>
+
+<p>
+Most 3D values use three numbers:
+</p>
+
+
+<pre>
+(x,y,z)
+</pre>
+
+
+<ul>
+
+<li>
+X = left and right
+</li>
+
+<li>
+Y = up and down
+</li>
+
+<li>
+Z = forward and backward
+</li>
+
+</ul>
+
+
+Example:
+
+<pre>
+box.Position = (10,0,0)
+</pre>
+
+Moves the object 10 units on the X axis.
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>Rotation</h2>
+
+<p>
+Rotation uses degrees:
+</p>
+
+
+<pre>
+( X , Y , Z )
+</pre>
+
+
+<p>
+Example:
+</p>
+
+
+<pre>
+box.Rotation = (0,90,0)
+</pre>
+
+
+<p>
+Rotates the object 90 degrees around the Y axis.
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h2>Directions</h2>
+
+<p>
+A direction is a vector that tells something where to move.
+</p>
+
+
+<pre>
+Direction = (1,0,0)
+</pre>
+
+
+<p>
+Means move along the X axis.
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+</body>
+</html>
